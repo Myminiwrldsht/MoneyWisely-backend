@@ -16,3 +16,7 @@ class Label:
     def to_dict(self):
         data = {"name": self.name}
         return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"])
