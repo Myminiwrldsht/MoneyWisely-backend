@@ -22,3 +22,7 @@ class Income(Transaction): #child class to transaction class
     def to_dict(self):
         data = {"type": "income", "amount" : self.amount, "date" : self.date, "description": self.description, "source": self.source}
         return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["amount"], data["date"], data["description"], data["source"])
