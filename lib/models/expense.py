@@ -40,3 +40,14 @@ class Expense(Transaction): #child class to transaction class
     def to_dict(self):
         data = {"type": "expense", "amount" : self.amount, "date": self.date, "description": self.description, "category": self.category.name, "labels": [label.name for label in self.labels]}
         return data
+
+    @classmethod
+    def from_dict(cls, data, category, labels_by_name):
+       expense = cls(data["amount"], data["date"], data["description"], category)
+
+       for name in data["labels"]:
+           if name not in labels_by_name:
+               labels_by_name[name] = Label(name)
+           expense.add_label(labels_by_name[name])
+
+       return expense
