@@ -24,3 +24,8 @@ class Category:
             self._budget_limit = value
         else:
             raise ValueError("The budget set must be a value greater than 0")
+
+
+    def to_dict(self):
+        data = {"name": self.name, "budget_limit": self.budget_limit}
+        return data
