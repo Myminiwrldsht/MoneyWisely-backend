@@ -1,3 +1,5 @@
+from lib.validation import clean_text
+
 class Category:
     def __init__(self, name, budget_limit):
         self.name = name
@@ -9,10 +11,7 @@ class Category:
 
     @name.setter
     def name(self, value):
-        if isinstance(value, str) and value.strip():
-            self._name = value.strip()
-        else:
-            raise ValueError("You must select or input a category name")
+        self._name = clean_text(value, "category name")
 
 
     @property
