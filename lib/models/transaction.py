@@ -1,4 +1,6 @@
 from datetime import datetime
+from lib.validation import clean_text
+
 
 class Transaction:
     def __init__(self, amount, date, description):
@@ -38,8 +40,5 @@ class Transaction:
 
     @description.setter
     def description(self, value):
-         if isinstance(value, str) and value.strip():
-              self._description = value.strip()
-         else:
-              raise ValueError("The description must not be empty")
+        self._description = clean_text(value, "description")
 
