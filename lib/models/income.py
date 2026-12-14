@@ -1,4 +1,6 @@
 from lib.models.transaction import Transaction
+from lib.validation import clean_text
+
 
 class Income(Transaction):
     def __init__(self, amount, date, description, source):
@@ -12,10 +14,7 @@ class Income(Transaction):
 
     @source.setter
     def source(self, value):
-        if isinstance(value, str) and value.strip():
-            self._source = value.strip()
-        else:
-             raise ValueError("The source must not be empty")
+        self._source = clean_text(value, "source")
 
     def signed_amount(self):
         return self.amount
