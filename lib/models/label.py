@@ -1,3 +1,5 @@
+from lib.validation import clean_text
+
 class Label:
     def __init__(self, name):
         self.name = name
@@ -9,7 +11,4 @@ class Label:
 
     @name.setter
     def name(self, value):
-        if isinstance(value, str) and value.strip():
-            self._name = value
-        else:
-            raise ValueError("You must select or input a label name")
+        self._name = clean_text(value, "label name")
