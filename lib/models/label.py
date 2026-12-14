@@ -12,3 +12,7 @@ class Label:
     @name.setter
     def name(self, value):
         self._name = clean_text(value, "label name")
+
+    def to_dict(self):
+        data = {"name": self.name}
+        return data
