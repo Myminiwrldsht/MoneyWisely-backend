@@ -36,3 +36,7 @@ class Expense(Transaction): #child class to transaction class
 
     def signed_amount(self):
         return -self.amount
+
+    def to_dict(self):
+        data = {"type": "expense", "amount" : self.amount, "date": self.date, "description": self.description, "category": self.category.name, "labels": [label.name for label in self.labels]}
+        return data
