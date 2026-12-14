@@ -29,3 +29,7 @@ class Category:
     def to_dict(self):
         data = {"name": self.name, "budget_limit": self.budget_limit}
         return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["budget_limit"])
