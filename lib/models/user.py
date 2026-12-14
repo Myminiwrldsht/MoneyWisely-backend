@@ -1,3 +1,5 @@
+from lib.validation import clean_text
+
 class User:
     def __init__(self, name):
         self.name = name
@@ -8,7 +10,4 @@ class User:
 
     @name.setter
     def name(self, value):
-        if isinstance(value, str) and value.strip():
-            self._name = value
-        else:
-            raise ValueError("You must input your name")
+        self._name = clean_text(value, "user name")
