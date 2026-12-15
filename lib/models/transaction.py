@@ -2,7 +2,7 @@ from datetime import datetime
 from lib.validation import clean_text
 
 
-class Transaction:
+class Transaction: #Parent class to income and expense classes
     def __init__(self, amount, date, description):
         self.amount = amount
         self.date = date
