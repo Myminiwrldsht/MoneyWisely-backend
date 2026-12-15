@@ -4,7 +4,7 @@ from lib.models.category import Category
 from lib.models.income import Income
 from lib.models.expense import Expense
 from lib.models.label import Label
-# from lib.tracker import calculate_balance
+from lib.tracker import calculate_balance
 
 
 FILE_PATH = "data/moneywisely.json"
@@ -82,6 +82,8 @@ def view_transactions(user):
         print(number, transaction.date, transaction.description, transaction.signed_amount())
         number += 1
 
+def show_balance(user):
+    print("Balance: Ksh", calculate_balance(user))
 
 
 def run_menu(user):
@@ -98,8 +100,8 @@ def run_menu(user):
             view_transactions(user)
         # elif choice == "5":
         #     update_an_expense(user)
-        # elif choice == "6":
-        #     show_balance(user)
+        elif choice == "6":
+            show_balance(user)
         elif choice == "7":
             print("Goodbye! Thank you for using MoneyWisely")
             break
