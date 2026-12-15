@@ -73,7 +73,6 @@ def add_expense(user):
         print(error)
 
 def view_transactions(user):
-    print("view_transactions was called")
     if len(user.transactions) == 0:
         print("No transactions yet")
         return
@@ -85,6 +84,32 @@ def view_transactions(user):
 def show_balance(user):
     print("Balance: Ksh", calculate_balance(user))
 
+def update_expense(user):
+    if len(user.transactions) == 0:
+        print("No transactions yet")
+        return
+
+    view_transactions(user)
+    number = int(ask_number("Which number do you want to update?"))
+    index = number - 1
+
+    if index < 0 or index >= len(user.transactions):
+        print("Invalid number")
+        return
+
+    transaction = user.transactions[index]
+
+    if not isinstance(transaction, Expense):
+        print("Only expensescan be updated")
+        return
+
+    new_amount = ask_number("New amount: ")
+    try:
+        transaction.amount = new_amount 
+        save_data(user.to_dict(), FILE_PATH)
+        print("Expense updated successfully")
+    except ValueError as error:
+        print(error)
 
 def run_menu(user):
     while True:
@@ -98,8 +123,8 @@ def run_menu(user):
             add_expense(user)
         elif choice == "4":
             view_transactions(user)
-        # elif choice == "5":
-        #     update_an_expense(user)
+        elif choice == "5":
+            update_expense(user)
         elif choice == "6":
             show_balance(user)
         elif choice == "7":
