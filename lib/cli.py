@@ -72,6 +72,17 @@ def add_expense(user):
     except ValueError as error:
         print(error)
 
+def view_transactions(user):
+    print("view_transactions was called")
+    if len(user.transactions) == 0:
+        print("No transactions yet")
+        return
+    number = 1
+    for transaction in user.transactions:
+        print(number, transaction.date, transaction.description, transaction.signed_amount())
+        number += 1
+
+
 
 def run_menu(user):
     while True:
@@ -83,8 +94,8 @@ def run_menu(user):
             add_income(user)
         elif choice == "3":
             add_expense(user)
-        # elif choice == "4":
-        #     view_transactions(user)
+        elif choice == "4":
+            view_transactions(user)
         # elif choice == "5":
         #     update_an_expense(user)
         # elif choice == "6":
