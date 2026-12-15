@@ -1,6 +1,9 @@
 from lib.validation import clean_text
 from lib.models.transaction import Transaction
 from lib.models.category import Category
+from lib.models.expense import Expense
+from lib.models.income import Income
+
 
 
 class User:
@@ -34,8 +37,28 @@ class User:
             data = {"name": self.name, "categories": [category.to_dict() for category in self.categories], "transactions": [transaction.to_dict() for transaction in self.transactions]}
             return data
 
+    @classmethod
+    def from_dict(cls, data):
+         user = cls(data["name"])
+         categories_by_name = {}
+         labels_by_name = {}
 
+         for item in data["categories"]:
+              category = Category.from_dict(item)
+              user.add_category(category)
+              categories_by_name[category.name] = category
+         
 
+         for item in data["transactions"]:
+              if item["type"] == "expense":
+                   category = categories_by_name[item["category"]]
+                   transaction = Expense.from_dict(item, category, labels_by_name)
+              else:
+                   transaction = Income.from_dict(item)
+              user.add_transaction(transaction)
+         return user
+             
+            
     @property
     def name(self):
         return self._name
