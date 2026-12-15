@@ -1,5 +1,11 @@
 from lib.storage import load_data, save_data
 from lib.models.user import User
+from lib.models.category import Category
+from lib.models.income import Income
+from lib.models.expense import Expense
+from lib.models.label import Label
+# from lib.tracker import calculate_balance
+
 
 FILE_PATH = "data/moneywisely.json"
 
@@ -9,3 +15,110 @@ def ask_number(message):
             return float(input(message))
         except ValueError:
             print("Please type a number.")
+
+def add_category(user):
+    name = input("Category name: ")
+    budget = ask_number("Budget (Ksh): ")
+    try: 
+        category = Category(name, budget)
+        user.add_category(category)
+        save_data(user.to_dict(), FILE_PATH)
+        print("Category added successfully")
+    except ValueError as error:
+        print(error)
+
+def add_income(user):
+    amount = ask_number("Enter income amount: ")
+    date = input("Enter a valid date in the format (YYYY-MM-DD): ")
+    description = input("Enter a description: ")
+    source = input("Enter a source name (e.g Part-time job): ")
+    try:
+        income = Income(amount, date, description, source)
+        user.add_transaction(income)
+        save_data(user.to_dict(), FILE_PATH)
+        print("Income added successfully")
+    except ValueError as error:
+        print(error)
+
+
+def add_expense(user):
+    if len(user.categories) == 0:
+        print("Add a category name first.")
+        return
+    
+    for category in user.categories:
+        print(category.name)
+
+    chosen = None
+    name = input("Enter a category name: ")
+
+    for category in user.categories:
+        if category.name == name:
+           chosen = category
+
+    if chosen is None:
+        print("Category not found")
+        return
+
+    amount = ask_number("Enter expense amount: ")
+    date = input("Enter a valid date in the format (YYYY-MM-DD): ")
+    description = input("Enter a description: ")
+
+    try:
+        expense = Expense(amount, date, description, chosen)
+        user.add_transaction(expense)
+        save_data(user.to_dict(), FILE_PATH)
+        print("Expense added successfully")
+    except ValueError as error:
+        print(error)
+
+
+def run_menu(user):
+    while True:
+        show_menu()
+        choice = input("Choose an option: ")
+        if choice == "1":
+            add_category(user)
+        elif choice == "2":
+            add_income(user)
+        elif choice == "3":
+            add_expense(user)
+        # elif choice == "4":
+        #     view_transactions(user)
+        # elif choice == "5":
+        #     update_an_expense(user)
+        # elif choice == "6":
+        #     show_balance(user)
+        elif choice == "7":
+            print("Goodbye! Thank you for using MoneyWisely")
+            break
+        else:
+            print("Please choose a number from 1 to 7")
+
+
+
+def show_menu():
+    print("==== MoneyWisely ====")
+    print("1. Add category")
+    print("2. Add income")
+    print("3. Add expense")
+    print("4. View transactions")
+    print("5. Update an expense")
+    print("6. Show balance")
+    print("7. Exit")
+
+def start():
+    data = load_data(FILE_PATH)
+    if data is None:
+        while True:
+            name = input("What is your name?")
+            try:
+                user = User(name)
+                break
+            except ValueError as error:
+                print(error)
+        save_data(user.to_dict(), FILE_PATH)
+    else:
+        user = User.from_dict(data) #rebuilding the user object from data
+        print("Welcome, " + user.name + "!")
+    run_menu(user)
