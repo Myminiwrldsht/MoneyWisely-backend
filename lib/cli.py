@@ -4,7 +4,7 @@ from lib.models.category import Category
 from lib.models.income import Income
 from lib.models.expense import Expense
 from lib.models.label import Label
-from lib.tracker import calculate_balance
+from lib.tracker import calculate_balance, expenses_in_category
 
 
 FILE_PATH = "data/moneywisely.json"
@@ -16,6 +16,7 @@ def ask_number(message):
         except ValueError:
             print("Please type a number.")
 
+
 def add_category(user):
     name = input("Category name: ")
     budget = ask_number("Budget (Ksh): ")
@@ -26,6 +27,7 @@ def add_category(user):
         print("Category added successfully")
     except ValueError as error:
         print(error)
+
 
 def add_income(user):
     amount = ask_number("Enter income amount: ")
@@ -66,16 +68,18 @@ def add_expense(user):
 
     try:
         expense = Expense(amount, date, description, chosen)
-        label_text = input("Add a label (press Enter to skip): ").strip()
+        label_text = input("Add a label (press Enter to skip): ").strip() #optional add label prompt
         if label_text:
             expense.add_label(Label(label_text))
         user.add_transaction(expense)
         save_data(user.to_dict(), FILE_PATH)
         print("Expense added successfully")
+
     except ValueError as error:
         print(error)
 
-def view_transactions(user):
+
+def view_transactions(user): #viewing all transactions from the user
     if len(user.transactions) == 0:
         print("No transactions yet")
         return
@@ -84,8 +88,20 @@ def view_transactions(user):
         print(number, transaction.date, transaction.description, transaction.signed_amount())
         number += 1
 
+
 def show_balance(user):
     print(f"Balance: Ksh {calculate_balance(user):,.2f}")
+
+
+def view_budgets(user):
+    if len(user.categories) == 0:
+        print("No categories yet")
+        return
+    for category in user.categories:
+        expenses = expenses_in_category(user, category.name)
+        total_spent = sum(expense.amount for expense in expenses)
+        print(f"{category.name}: Ksh {total_spent:,.2f} spent / Ksh {category.budget_limit:,.2f}")
+
 
 def update_expense(user):
     if len(user.transactions) == 0:
@@ -114,6 +130,7 @@ def update_expense(user):
     except ValueError as error:
         print(error)
 
+
 def run_menu(user):
     while True:
         show_menu()
@@ -131,10 +148,12 @@ def run_menu(user):
         elif choice == "6":
             show_balance(user)
         elif choice == "7":
+            view_budgets(user)
+        elif choice == "8":
             print("Goodbye! Thank you for using MoneyWisely")
             break
         else:
-            print("Please choose a number from 1 to 7")
+            print("Please choose a number from 1 to 8")
 
 
 
@@ -146,7 +165,9 @@ def show_menu():
     print("4. View transactions")
     print("5. Update an expense")
     print("6. Show balance")
-    print("7. Exit")
+    print("7. View budgets")
+    print("8. Exit")
+
 
 def start():
     data = load_data(FILE_PATH)
