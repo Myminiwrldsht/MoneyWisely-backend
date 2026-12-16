@@ -97,6 +97,7 @@ def view_budgets(user):
     if len(user.categories) == 0:
         print("No categories yet")
         return
+    
     for category in user.categories:
         expenses = expenses_in_category(user, category.name)
         total_spent = sum(expense.amount for expense in expenses)
