@@ -30,8 +30,12 @@ class User:
     def add_category(self, category):
             if not isinstance(category, Category):
                 raise ValueError("Invalid Category, please select a category")
-            else:
-                self._categories.append(category)
+            
+            for existing in self._categories:
+                if existing.name.strip().lower == category.name.strip().lower(): #checking for duplicate values
+                     raise ValueError(f"Category '{category.name}' already exists") 
+                
+            self._categories.append(category)
 
     def to_dict(self):
             data = {"name": self.name, "categories": [category.to_dict() for category in self.categories], "transactions": [transaction.to_dict() for transaction in self.transactions]}

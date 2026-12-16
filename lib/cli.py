@@ -53,9 +53,9 @@ def add_expense(user):
     name = input("Enter a category name: ")
 
     for category in user.categories:
-        if category.name == name:
+        if category.name.lower() == name.strip().lower():
            chosen = category
-
+           break
     if chosen is None:
         print("Category not found")
         return
@@ -66,6 +66,9 @@ def add_expense(user):
 
     try:
         expense = Expense(amount, date, description, chosen)
+        label_text = input("Add a label (press Enter to skip): ").strip()
+        if label_text:
+            expense.add_label(Label(label_text))
         user.add_transaction(expense)
         save_data(user.to_dict(), FILE_PATH)
         print("Expense added successfully")
@@ -82,7 +85,7 @@ def view_transactions(user):
         number += 1
 
 def show_balance(user):
-    print("Balance: Ksh", calculate_balance(user))
+    print(f"Balance: Ksh {calculate_balance(user):,.2f}")
 
 def update_expense(user):
     if len(user.transactions) == 0:
@@ -100,7 +103,7 @@ def update_expense(user):
     transaction = user.transactions[index]
 
     if not isinstance(transaction, Expense):
-        print("Only expensescan be updated")
+        print("Only expenses can be updated")
         return
 
     new_amount = ask_number("New amount: ")
