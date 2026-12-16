@@ -21,7 +21,7 @@
 
    ```bash
    git clone git@github.com:Myminiwrldsht/MoneyWisely-backend.git
-   cd MoneyWisely-cli
+   cd MoneyWisely-backend
    ```
 
 2. Install the dependencies and start the environment:

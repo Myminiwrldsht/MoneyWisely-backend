@@ -32,7 +32,7 @@ class User:
                 raise ValueError("Invalid Category, please select a category")
             
             for existing in self._categories:
-                if existing.name.strip().lower == category.name.strip().lower(): #checking for duplicate values
+                if existing.name.strip().lower() == category.name.strip().lower(): #checking for duplicate values
                      raise ValueError(f"Category '{category.name}' already exists") 
                 
             self._categories.append(category)
