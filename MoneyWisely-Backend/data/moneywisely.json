@@ -1,0 +1,81 @@
+{
+  "name": "Lakeisha Maya",
+  "categories": [
+    {
+      "name": "Books",
+      "budget_limit": 3000
+    },
+    {
+      "name": "Campus Life",
+      "budget_limit": 20000.0
+    },
+    {
+      "name": "Dining",
+      "budget_limit": 3000.0
+    },
+    {
+      "name": "Tuition",
+      "budget_limit": 20000.0
+    }
+  ],
+  "transactions": [
+    {
+      "type": "expense",
+      "amount": 850,
+      "date": "2026-12-10",
+      "description": "Python book",
+      "category": "Books",
+      "labels": [
+        "essential",
+        "exam week"
+      ]
+    },
+    {
+      "type": "expense",
+      "amount": 100,
+      "date": "2026-12-11",
+      "description": "Matatu fare",
+      "category": "Books",
+      "labels": [
+        "essential"
+      ]
+    },
+    {
+      "type": "income",
+      "amount": 12000,
+      "date": "2026-12-01",
+      "description": "Allowance",
+      "source": "Family"
+    },
+    {
+      "type": "expense",
+      "amount": 5000.0,
+      "date": "2026-12-14",
+      "description": "Purchased some clothes",
+      "category": "Campus Life",
+      "labels": [
+        "Luxury"
+      ]
+    },
+    {
+      "type": "expense",
+      "amount": 100.0,
+      "date": "2026-12-10",
+      "description": "Bought a snack",
+      "category": "Dining",
+      "labels": [
+        "Snacks"
+      ]
+    },
+    {
+      "type": "expense",
+      "amount": 20000.0,
+      "date": "2026-12-16",
+      "description": "Paid school fees",
+      "category": "Tuition",
+      "labels": [
+        "Important"
+      ]
+    }
+  ]
+}
